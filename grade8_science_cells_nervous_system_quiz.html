@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 8 Science Quiz: Cells & Nervous System</title>
+<style>
+:root{--navy:#203f70;--blue:#2864c5;--ink:#203047;--muted:#5d6b7d;--line:#dce3ed;--bg:#f2f5fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:white;text-align:center;padding:30px 16px}header h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.2rem)}header p{margin:0;color:#e5edfa}
+main{max-width:920px;margin:24px auto;padding:0 14px 42px}.panel,.question{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #182d4b0d}
+h2{margin-top:0}.meta{color:var(--muted);font-size:.93rem}.progress-wrap{height:9px;background:#e7edf5;border-radius:20px;overflow:hidden;margin:12px 0 5px}#progress{height:100%;width:0;background:var(--blue);transition:width .2s}
+.tag{display:inline-block;color:#28528d;background:#eaf1fc;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:bold;margin-bottom:9px}
+.question h3{font-size:1.06rem;margin:0 0 12px}label.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:7px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}label.option:hover{background:#f7f9fd}input{margin-top:4px;accent-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button{border:0;border-radius:9px;padding:12px 18px;font-size:1rem;font-weight:bold;cursor:pointer}button.primary{background:var(--blue);color:white}button.secondary{background:#e5ebf4;color:var(--ink)}
+button:disabled{opacity:.55;cursor:not-allowed}.feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:9px}.feedback.correct{display:block;background:#eaf7ee;color:#205b32}.feedback.incorrect{display:block;background:#fff1ed;color:#843c2b}
+#results{display:none}.score{font-size:2rem;font-weight:bold;color:var(--blue)}.review-item{border-top:1px solid var(--line);padding:12px 0}.review-item:first-of-type{border-top:0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+@media print{body{background:white}header{background:white;color:black;border-bottom:2px solid #333}header p{color:#333}.actions,.progress-wrap,#progressText{display:none!important}.panel,.question{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Grade 8 Science Quiz</h1><p>Cells • Cell Theory • Organelles • Diffusion & Osmosis • Tissues • Nervous System</p></header>
+<main>
+<section class="panel">
+<h2>Test your knowledge</h2>
+<p>This expanded practice quiz has <strong>35 questions</strong> covering the topics in your study guide. Choose the best answer. For questions marked <strong>Select all that apply</strong>, more than one answer is correct.</p>
+<p class="meta">Your score and explanations will appear when you submit. Take your time!</p>
+<div class="progress-wrap"><div id="progress"></div></div><div id="progressText" class="meta">0 of 35 questions answered</div>
+</section>
+<form id="quiz"></form>
+<div class="actions">
+<button class="primary" id="submitBtn" type="button">Submit quiz</button>
+<button class="secondary" id="resetBtn" type="button">Start over</button>
+<button class="secondary" type="button" onclick="window.print()">Print quiz</button>
+</div>
+<section class="panel" id="results" aria-live="polite"><h2>Your results</h2><div class="score" id="score"></div><p id="message"></p><h3>Answer review</h3><div id="review"></div></section>
+</main>
+<footer>Grade 8 Science • Cells and the Nervous System</footer>
+<script>
+const questions = [
+{t:"Cells & Cell Theory",q:"What is a cell?",o:["The smallest basic unit of life","A group of organs working together","A substance found only in plants","A structure found only in animals"],a:[0],e:"A cell is the smallest basic unit of life. All living organisms are made of one or more cells."},
+{t:"Cells & Cell Theory",q:"Which statement is part of cell theory?",o:["All cells have a cell wall","All living organisms are made of one or more cells","Only animals are made of cells","Cells appear from non-living matter whenever needed"],a:[1],e:"Cell theory states that all living organisms consist of one or more cells."},
+{t:"Cells & Cell Theory",q:"According to cell theory, what is the basic structural and functional unit of life?",o:["An organ","A tissue","A cell","An organ system"],a:[2],e:"The cell is the basic structural and functional unit of life."},
+{t:"Cells & Cell Theory",q:"Where do new cells come from, according to cell theory?",o:["Sunlight","Water","Pre-existing cells through cell division","The cell membrane"],a:[2],e:"All new cells arise from pre-existing cells through cell division."},
+{t:"Plant & Animal Cells",q:"Which structures are found in plant cells but not animal cells?",o:["Cell wall and chloroplasts","Nucleus and cell membrane","Cytoplasm and mitochondria","Ribosomes and ER"],a:[0],e:"Plant cells have a cellulose cell wall and chloroplasts. Both plant and animal cells have a nucleus and cell membrane."},
+{t:"Plant & Animal Cells",q:"Why does a plant cell have a cell wall?",o:["To make proteins","To provide rigid support and protection","To control the cell's thoughts","To carry messages to the brain"],a:[1],e:"The cell wall is a strong outer layer that supports and protects plant cells."},
+{t:"Plant & Animal Cells",q:"What do chloroplasts do?",o:["Break down waste","Capture light energy for photosynthesis","Store DNA","Control what enters the cell"],a:[1],e:"Chloroplasts contain chlorophyll, which captures light energy used to make sugars during photosynthesis."},
+{t:"Plant & Animal Cells",q:"Which statement about vacuoles is correct?",o:["Plant cells usually have a large central vacuole; animal cells usually have smaller vacuoles","Only animal cells have vacuoles","Vacuoles make proteins","Vacuoles are found only outside cells"],a:[0],e:"Vacuoles store water, nutrients and waste. Plant cells usually have one large central vacuole."},
+{t:"Organelles",q:"Which organelle stores DNA and helps control cell activities?",o:["Mitochondrion","Nucleus","Golgi apparatus","Vacuole"],a:[1],e:"The nucleus contains most of the cell's DNA and helps direct cell activities."},
+{t:"Organelles",q:"What is the main job of the cell membrane?",o:["Regulate what enters and leaves the cell","Make sunlight","Store all the cell's water","Build proteins"],a:[0],e:"The cell membrane surrounds the cell and controls the movement of substances in and out."},
+{t:"Organelles",q:"What is cytoplasm?",o:["The rigid outside wall of a plant cell","The jelly-like material that holds organelles","The cell's control centre","A structure that captures sunlight"],a:[1],e:"Cytoplasm is the jelly-like material inside the cell where organelles are located."},
+{t:"Organelles",q:"What is the main function of mitochondria?",o:["Store genetic information","Release usable energy from nutrients during cellular respiration","Make proteins","Package materials for delivery"],a:[1],e:"Mitochondria help transfer energy from nutrients into a form the cell can use."},
+{t:"Organelles",q:"What do ribosomes do?",o:["Build proteins","Store water","Break down sunlight","Control entry and exit"],a:[0],e:"Ribosomes build proteins using instructions carried by RNA."},
+{t:"Organelles",q:"Which statement correctly compares rough ER and smooth ER?",o:["Rough ER has ribosomes; smooth ER does not","Smooth ER has ribosomes; rough ER does not","Both are types of DNA","Rough ER stores water; smooth ER stores waste"],a:[0],e:"Rough ER has ribosomes and helps process proteins. Smooth ER helps make lipids and process certain chemicals."},
+{t:"Organelles",q:"What does the Golgi apparatus do?",o:["Modifies, sorts and packages proteins and lipids","Captures light energy","Stores the cell's DNA","Carries messages through the body"],a:[0],e:"The Golgi apparatus prepares and packages materials into vesicles for delivery."},
+{t:"Organelles",q:"What is the job of lysosomes?",o:["Use digestive enzymes to break down waste and worn-out cell parts","Make sugars from sunlight","Control the cell's shape","Send signals to muscles"],a:[0],e:"Lysosomes contain enzymes that digest waste, worn-out cell parts and some invading materials."},
+{t:"Diffusion",q:"What is diffusion?",o:["Particles moving from higher concentration to lower concentration","Water moving only through the nucleus","Particles moving from low to high concentration using energy","A cell splitting into two"],a:[0],e:"Diffusion is the net movement of particles from an area of higher concentration to lower concentration."},
+{t:"Diffusion",q:"You spray perfume in one corner of a room. Soon, someone across the room can smell it. Why?",o:["Perfume particles diffuse through the air","The perfume turns into cells","The air is carrying out photosynthesis","The particles move from low to high concentration"],a:[0],e:"Perfume particles spread from the area where they are concentrated to areas where their concentration is lower."},
+{t:"Diffusion",q:"How can oxygen move from the blood into body cells?",o:["By diffusion, moving from higher oxygen concentration to lower oxygen concentration","By photosynthesis","Through the nucleus only","By turning into a protein"],a:[0],e:"Cells use oxygen, helping keep its concentration lower inside. Oxygen can diffuse from the blood or surrounding fluid into cells."},
+{t:"Osmosis",q:"What is osmosis?",o:["The diffusion of water across a selectively permeable membrane","The movement of proteins out of the nucleus","The splitting of a cell","The movement of all particles using energy"],a:[0],e:"Osmosis is water moving across a selectively permeable membrane from higher water concentration to lower water concentration."},
+{t:"Osmosis",q:"A piece of wilted celery becomes firmer after sitting in plain water. What explains this?",o:["Water enters the cells by osmosis","The cells make extra cell walls","The celery absorbs sunlight","Oxygen changes into water"],a:[0],e:"Water enters the celery cells by osmosis, helping the cells become firm."},
+{t:"Osmosis",q:"Water moves by osmosis toward which area?",o:["Toward the area with lower water concentration","Always toward the brightest light","Toward the area with more oxygen","Only toward the nucleus"],a:[0],e:"Water moves from higher water concentration to lower water concentration across a selectively permeable membrane."},
+{t:"Cell Membrane",q:"What does selectively permeable mean?",o:["The membrane controls which substances can cross it","Everything passes through freely","Nothing can enter or leave","Only waste can leave"],a:[0],e:"A selectively permeable membrane allows some substances to cross more easily than others."},
+{t:"Cell Membrane",q:"What can some proteins in the cell membrane do?",o:["Act as channels or transport helpers for certain substances","Turn the membrane into a cell wall","Store all the cell's DNA","Make the cell completely solid"],a:[0],e:"Membrane proteins can help specific substances move across the membrane."},
+{t:"Cell Membrane",q:"Why is the cell membrane important to a cell?",o:["It helps maintain a stable internal environment","It replaces the nucleus","It makes every substance enter the cell","It changes animal cells into plant cells"],a:[0],e:"By controlling what enters and leaves, the membrane helps the cell maintain balance."},
+{t:"Unicellular & Multicellular",q:"What does unicellular mean?",o:["Made of one cell","Made of many organs","Made only of tissues","Made of no cells"],a:[0],e:"A unicellular organism has one cell that carries out all the life processes it needs."},
+{t:"Unicellular & Multicellular",q:"Which is an example of a unicellular organism?",o:["A dog","An oak tree","A paramecium","A mushroom"],a:[2],e:"A paramecium is a single-celled organism. Bacteria and yeast are other examples."},
+{t:"Unicellular & Multicellular",q:"How are cells organized in a multicellular organism?",o:["Cells work together in tissues, organs and organ systems","Every cell works completely alone","Organs combine to make single cells","Only one cell does every job"],a:[0],e:"In multicellular organisms, specialized cells work together in tissues, organs and organ systems."},
+{t:"Tissues",q:"What is a tissue?",o:["A group of similar cells working together to perform a function","A group of organ systems","One organelle","A group of organisms"],a:[0],e:"A tissue is a group of similar cells that work together to perform a particular function."},
+{t:"Tissues",q:"What is the main function of epithelial tissue?",o:["Cover and protect body surfaces and line some organs","Carry messages through the body","Store genetic information","Make sugars using sunlight"],a:[0],e:"Epithelial tissue covers and protects surfaces, such as the skin, and lines many parts inside the body."},
+{t:"Tissues",q:"Which is an example of connective tissue?",o:["Bone","Skin surface lining only","Brain cells","The lens of the eye"],a:[0],e:"Bone is connective tissue. Blood, cartilage, tendons and ligaments are also examples."},
+{t:"Tissues",q:"What does connective tissue do?",o:["Supports, connects and protects body parts","Detects light","Sends electrical messages only","Makes food by photosynthesis"],a:[0],e:"Connective tissue supports, connects, cushions or protects different parts of the body."},
+{t:"Tissues",q:"What is the function of nervous tissue?",o:["Receive and send messages","Cover the outside of the body","Store minerals only","Connect bones with tendons only"],a:[0],e:"Nervous tissue receives and sends information using signals. It is found in the brain, spinal cord and nerves."},
+{t:"Nervous System",q:"What is the main job of the nervous system?",o:["Receive information, process it and help coordinate the body's responses","Digest food in the stomach","Pump blood around the body","Make bones grow"],a:[0],e:"The nervous system receives information, processes it and sends messages that help control and coordinate the body."},
+{t:"Nervous System",q:"Which organ is the main control centre of the nervous system?",o:["Brain","Lung","Stomach","Kidney"],a:[0],e:"The brain processes information and helps control thinking, memory, emotions, movement and many body functions."},
+{t:"Nervous System",q:"What is one important function of the spinal cord?",o:["Carries messages between the brain and the body","Detects light","Digests food","Makes red blood cells"],a:[0],e:"The spinal cord carries messages between the brain and the rest of the body and is involved in reflexes."},
+{t:"Nervous System",q:"What do nerves do?",o:["Carry messages between the brain, spinal cord and the rest of the body","Make food for the body","Protect the outside of every organ","Pump blood"],a:[0],e:"Nerves carry information to and from the brain and spinal cord and the rest of the body."},
+{t:"Nervous System",q:"What is the function of the eyes in the nervous system?",o:["Detect light and send visual information to the brain","Help digest food","Pump oxygen into the blood","Control the heartbeat directly"],a:[0],e:"The eyes detect light and provide information that the brain uses to create vision."},
+{t:"Nervous System",q:"What are two important functions of the ears?",o:["Hearing and balance","Smell and taste","Digestion and breathing","Memory and decision-making"],a:[0],e:"The ears detect sound for hearing and help the body maintain balance."},
+{t:"Nervous System",q:"You touch something unexpectedly hot and quickly pull your hand away. Which structure helps coordinate this fast reflex?",o:["Spinal cord","Chloroplast","Vacuole","Golgi apparatus"],a:[0],e:"The spinal cord helps coordinate many quick reflexes so the body can respond rapidly."}
+];
+// Shuffle answer choices so the correct answer is not always in the same position.
+// The answer key is updated to match each question's new option order.
+questions.forEach(q => {
+ const order = q.o.map((_, index) => index);
+ for (let i = order.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [order[i], order[j]] = [order[j], order[i]];
+ }
+ const oldOptions = q.o.slice();
+ const oldAnswers = q.a.slice();
+ q.o = order.map(index => oldOptions[index]);
+ q.a = oldAnswers.map(answerIndex => order.indexOf(answerIndex)).sort((a,b) => a-b);
+});
+const form=document.getElementById("quiz"), progress=document.getElementById("progress"), progressText=document.getElementById("progressText");
+let submitted=false;
+function render(){
+ form.innerHTML="";
+ questions.forEach((item,i)=>{
+  const section=document.createElement("section");section.className="question";
+  const tag=document.createElement("div");tag.className="tag";tag.textContent=item.t+(item.multi?" • Select all that apply":" • Choose one");
+  const h=document.createElement("h3");h.textContent=(i+1)+". "+item.q;
+  section.append(tag,h);
+  item.o.forEach((option,j)=>{
+   const label=document.createElement("label");label.className="option";
+   const input=document.createElement("input");input.type=item.multi?"checkbox":"radio";input.name="q"+i;input.value=j;
+   input.addEventListener("change",updateProgress);
+   const span=document.createElement("span");span.textContent=option;
+   label.append(input,span);section.append(label);
+  });
+  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="feedback"+i;section.append(feedback);
+  form.append(section);
+ });
+ progressText.textContent="0 of "+questions.length+" questions answered";
+}
+function selected(i){return [...form.querySelectorAll('[name="q'+i+'"]:checked')].map(x=>Number(x.value)).sort((a,b)=>a-b)}
+function updateProgress(){
+ let count=0;questions.forEach((q,i)=>{if(selected(i).length)count++});
+ progress.style.width=(count/questions.length*100)+"%";
+ progressText.textContent=count+" of "+questions.length+" questions answered";
+}
+function submit(){
+ if(submitted)return;
+ let score=0,review="";
+ questions.forEach((q,i)=>{
+  const got=selected(i),correct=got.length===q.a.length&&got.every((v,k)=>v===q.a[k]);
+  if(correct)score++;
+  const fb=document.getElementById("feedback"+i);
+  fb.className="feedback "+(correct?"correct":"incorrect");
+  const correctText=q.a.map(n=>q.o[n]).join("; ");
+  fb.textContent=(correct?"Correct! ":"Not quite. Correct answer: ")+correctText+". "+q.e;
+  review+='<div class="review-item"><strong>'+(i+1)+". "+(correct?"Correct":"Review")+"</strong><br>"+q.q+"<br><span class='meta'>Correct answer: "+correctText+". "+q.e+"</span></div>";
+ });
+ submitted=true;
+ document.querySelectorAll("#quiz input").forEach(x=>x.disabled=true);
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("score").textContent=score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%)";
+ document.getElementById("message").textContent=score>=32?"Excellent work!":score>=26?"Good job! Review the explanations for anything you missed.":"Keep practicing. Read the explanations and try again.";
+ document.getElementById("review").innerHTML=review;
+ document.getElementById("results").style.display="block";
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("submitBtn").addEventListener("click",submit);
+document.getElementById("resetBtn").addEventListener("click",()=>{submitted=false;render();document.getElementById("submitBtn").disabled=false;document.getElementById("results").style.display="none";window.scrollTo({top:0,behavior:"smooth"})});
+render();
+</script>
+</body>
+</html>
